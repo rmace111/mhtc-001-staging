@@ -126,7 +126,12 @@ function overview() {
 
 function render() {
   renderStats();
-  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
+  document.querySelectorAll('.nav button').forEach(button=>{
+    const current = button.dataset.view === view;
+    button.classList.toggle('active',current);
+    if (current) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
   const issue = storageIssue ? `<div class="callout storage-error" role="alert">${escapeHtml(storageIssue)}${conflict?' <button class="btn" id="reload-latest">Reload latest records</button>':''}</div>` : '';
   if (view === 'overview') main.innerHTML = issue + overview();
   else {
@@ -194,7 +199,14 @@ document.addEventListener('click', event=>{
   if (event.target.closest('#reload-latest')) { if (!modal.classList.contains('open') || confirm('Discard unsaved form changes and reload latest records?')) location.reload(); return; }
   const target = event.target.closest('[data-view],[data-add],[data-edit],[data-delete]');
   if (!target) { if (event.target === modal) closeForm(); return; }
-  if (target.dataset.view) { view = target.dataset.view; render(); return; }
+  if (target.dataset.view) {
+    const fromOverviewCard = !target.closest('.nav');
+    view = target.dataset.view;
+    render();
+    // The source card is removed by render(); keep keyboard focus on its destination.
+    if (fromOverviewCard) document.querySelector('.nav button[aria-current="page"]')?.focus();
+    return;
+  }
   if (target.dataset.add) { openForm(target.dataset.add,null,target); return; }
   if (target.dataset.edit) { const [kind,id]=target.dataset.edit.split(':'); openForm(kind,id,target); return; }
   if (target.dataset.delete) {
