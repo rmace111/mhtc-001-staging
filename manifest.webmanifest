@@ -1,0 +1,16 @@
+{
+  "id": "/apps/macetopia-home-tech-companion/",
+  "name": "Macetopia Home Tech Companion",
+  "short_name": "Home Tech",
+  "description": "A private home technology inventory and care planner.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071a34",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
